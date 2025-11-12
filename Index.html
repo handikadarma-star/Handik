@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Handika Darma — Portofolio</title>
+  <meta name="description" content="Portofolio Handika Darma — Siswa SMK. Proyek, keterampilan, dan kontak untuk lamaran pekerjaan." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#4f46e5;
+      --accent-2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+      --success:#10b981;
+      --danger:#ef4444;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(79,70,229,0.08), transparent 8%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(6,182,212,0.05), transparent 10%),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:40px 20px;
+    }
+
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:28px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .logo{
+      width:56px;
+      height:56px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      font-weight:800;
+      font-size:18px;
+      box-shadow:0 6px 18px rgba(79,70,229,0.18);
+    }
+
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      margin-left:18px;
+      font-weight:600;
+      transition:color .18s, transform .12s;
+    }
+    nav a:hover{ color:#ffffff; transform:translateY(-2px) }
+
+    main{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:14px;
+      padding:28px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:28px;
+      align-items:center;
+    }
+
+    .hero-left h1{
+      margin:0 0 8px 0;
+      font-size:28px;
+      letter-spacing:-0.2px;
+    }
+    .sub{
+      color:var(--muted);
+      margin:0 0 18px 0;
+    }
+    .cta{
+      display:flex;
+      gap:12px;
+      margin-top:6px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      box-shadow:0 8px 24px rgba(79,70,229,0.2);
+    }
+    .btn-ghost{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .hero-right{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:12px;
+      padding:20px;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+    }
+
+    .avatar{
+      width:120px;
+      height:120px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      font-size:26px;
+      background:linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.04);
+      color:#fff;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    .quick-stats{
+      display:flex;
+      gap:12px;
+      margin-top:6px;
+      width:100%;
+      justify-content:space-between;
+    }
+    .stat{
+      background:var(--glass);
+      padding:8px 10px;
+      border-radius:10px;
+      text-align:center;
+      flex:1;
+    }
+    .stat .num{font-weight:800; font-size:16px}
+    .stat .label{color:var(--muted); font-size:12px}
+
+    section{ margin-top:26px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.02) }
+    .section-title{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .section-title h2{ margin:0; font-size:18px }
+    .section-title p{ margin:0; color:var(--muted); font-size:13px }
+
+    .about{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:22px;
+      align-items:start;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:12px;
+      padding:16px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .skills{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .skill{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .skill .meta{ display:flex; justify-content:space-between; font-size:13px; color:var(--muted) }
+    .progress{
+      height:10px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .progress > i{
+      display:block;
+      height:100%;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      border-radius:999px;
+      transition:width .7s cubic-bezier(.2,.9,.3,1);
+    }
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+    }
+    .project{
+      padding:14px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border:1px solid rgba(255,255,255,0.02);
+      transition:transform .16s, box-shadow .16s;
+    }
+    .project:hover{ transform:translateY(-6px); box-shadow:0 14px 40px rgba(2,6,23,0.6) }
+    .project h3{ margin:0 0 6px 0; font-size:15px }
+    .badges{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px }
+    .badge{
+      font-size:12px;
+      color:var(--muted);
+      background:rgba(255,255,255,0.02);
+      padding:6px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .contact-grid{ display:grid; grid-template-columns: 1fr 360px; gap:18px; align-items:start; }
+    form label{ display:block; font-size:13px; margin-bottom:8px; color:var(--muted) }
+    input[type="text"], input[type="email"], textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:transparent;
+      color:inherit;
+      resize:vertical;
+      min-height:44px;
+    }
+    textarea{ min-height:120px; padding-top:10px; }
+
+    footer{ margin-top:26px; display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:13px }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{ grid-template-columns:1fr; }
+      .about{ grid-template-columns:1fr; }
+      .contact-grid{ grid-template-columns:1fr; }
+      .projects-grid{ grid-template-columns:repeat(2,1fr) }
+    }
+    @media (max-width:640px){
+      nav a{ display:none }
+      .projects-grid{ grid-template-columns:1fr }
+      header{ gap:12px }
+      .hero-right{ flex-direction:row; padding:14px; justify-content:space-between }
+      .avatar{ width:86px; height:86px; font-size:20px }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">HD</div>
+        <div>
+          <div style="font-weight:800">Handika Darma</div>
+          <div style="font-size:12px; color:var(--muted)">Siswa SMK — Calon Profesional IT</div>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <a href="#about">Tentang</a>
+        <a href="#skills">Keterampilan</a>
+        <a href="#projects">Proyek</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </header>
+
+    <main role="main" aria-labelledby="p-title">
+      <section class="hero" aria-label="Pengenalan">
+        <div class="hero-left">
+          <h1 id="p-title">Halo — Saya Handika Darma</h1>
+          <p class="sub">Siswa SMK jurusan Teknik Komputer dan Jaringan. Saya menekuni pengembangan web, jaringan, dan troubleshooting perangkat. Saat ini saya sedang mempersiapkan diri untuk memasuki dunia kerja dan menerima tawaran magang atau pekerjaan junior.</p>
+
+          <div class="cta" role="group" aria-label="Tindakan utama">
+            <a class="btn btn-primary" href="#" title="Unduh CV (ganti link ke file Anda)">
+              Unduh CV
+            </a>
+            <a class="btn btn-ghost" href="#projects">Lihat Proyek</a>
+          </div>
+
+          <div style="margin-top:18px; color:var(--muted); font-size:14px">
+            Lokasi: Kabupaten Anda • Status: Siap kerja setelah lulus • Bahasa: Indonesia, dasar Inggris
+          </div>
+        </div>
+
+        <aside class="hero-right" aria-label="Informasi singkat">
+          <div class="avatar" role="img" aria-label="Foto Handika Darma">
+            HD
+          </div>
+
+          <div style="text-align:center">
+            <div style="font-weight:700">Handika Darma</div>
+            <div style="font-size:13px; color:var(--muted)">Siswa SMK • Teknik Komputer & Jaringan</div>
+          </div>
+
+          <div class="quick-stats" aria-hidden="true">
+            <div class="stat">
+              <div class="num">3+</div>
+              <div class="label">Proyek</div>
+            </div>
+            <div class="stat">
+              <div class="num">2</div>
+              <div class="label">Magang</div>
+            </div>
+            <div class="stat">
+              <div class="num">SMK</div>
+              <div class="label">Pendidikan</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" aria-labelledby="t-about">
+        <div class="section-title">
+          <div>
+            <h2 id="t-about">Tentang Saya</h2>
+            <p>Ringkasan singkat latar belakang, minat, dan tujuan karier.</p>
+          </div>
+        </div>
+
+        <div class="about">
+          <div>
+            <div class="card">
+              <p style="margin-top:0; color:var(--muted)">
+                Halo, saya Handika, siswa SMK jurusan Teknik Komputer dan Jaringan. Saya menyukai pemrograman web sederhana, konfigurasi jaringan, dan pemecahan masalah perangkat keras serta perangkat lunak. Selama di sekolah saya ikut beberapa proyek kecil seperti pembuatan website sekolah dan instalasi jaringan laboratorium.
+              </p>
+
+              <ul style="margin:14px 0 0 18px; color:var(--muted)">
+                <li>Jurusan: Teknik Komputer & Jaringan</li>
+                <li>Minat: Frontend, Networking, Troubleshooting</li>
+                <li>Tujuan: Mendapatkan posisi magang / junior di bidang IT</li>
+              </ul>
+            </div>
+
+            <div style="height:14px"></div>
+
+            <div class="card" aria-label="Pengalaman singkat">
+              <strong>Pengalaman singkat</strong>
+              <ul style="margin:10px 0 0 18px; color:var(--muted)">
+                <li>Magang 1 — Instalasi jaringan di <em>Lab Komputer</em> (6 bulan)</li>
+                <li>Proyek sekolah — Website profil sekolah (HTML/CSS/JS)</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <strong>Info Kontak</strong>
+              <div style="margin-top:8px; color:var(--muted)">
+                <div>Email: <a href="mailto:handika@example.com" style="color:var(--accent); text-decoration:none">handika@example.com</a></div>
+                <div>GitHub: <a href="https://github.com/handikadarma-star" style="color:var(--accent); text-decoration:none">handikadarma-star</a></div>
+                <div style="margin-top:10px"><a class="btn btn-primary" href="#" style="display:inline-block">Hubungi Saya</a></div>
+                <div style="margin-top:10px; font-size:12px; color:var(--muted)">Ganti alamat email dan tautan GitHub ke milik Anda.</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="t-skills">
+        <div class="section-title">
+          <div>
+            <h2 id="t-skills">Keterampilan</h2>
+            <p>Kemampuan teknis dan alat yang saya kuasai.</p>
+          </div>
+        </div>
+
+        <div class="card skills" role="list">
+          <div class="skill" role="listitem">
+            <div class="meta"><div>HTML & CSS</div><div>85%</div></div>
+            <div class="progress" aria-hidden="true"><i style="width:85%"></i></div>
+          </div>
+
+          <div class="skill" role="listitem">
+            <div class="meta"><div>JavaScript dasar</div><div>68%</div></div>
+            <div class="progress"><i style="width:68%"></i></div>
+          </div>
+
+          <div class="skill" role="listitem">
+            <div class="meta"><div>Jaringan (TCP/IP, Router)</div><div>75%</div></div>
+            <div class="progress"><i style="width:75%"></i></div>
+          </div>
+
+          <div class="skill" role="listitem">
+            <div class="meta"><div>Linux & Troubleshooting</div><div>60%</div></div>
+            <div class="progress"><i style="width:60%"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="t-projects">
+        <div class="section-title">
+          <div>
+            <h2 id="t-projects">Proyek Pilihan</h2>
+            <p>Contoh proyek yang saya kerjakan selama sekolah dan magang.</p>
+          </div>
+        </div>
+
+        <div class="projects-grid" role="list">
+          <article class="project" role="listitem">
+            <h3>Website Profil Sekolah</h3>
+            <p style="color:var(--muted); margin:6px 0 0 0">Website statis untuk menampilkan informasi sekolah, dibuat dengan HTML & CSS. Responsif dan mudah disesuaikan.</p>
+            <div class="badges" aria-hidden="true">
+              <span class="badge">HTML</span>
+              <span class="badge">CSS</span>
+              <span class="badge">Responsive</span>
+            </div>
+          </article>
+
+          <article class="project" role="listitem">
+            <h3>Monitoring Jaringan Lab</h3>
+            <p style="color:var(--muted); margin:6px 0 0 0">Sistem sederhana untuk memantau koneksi perangkat di laboratorium menggunakan alat open-source.</p>
+            <div class="badges" aria-hidden="true">
+              <span class="badge">Networking</span>
+              <span class="badge">Monitoring</span>
+              <span class="badge">Linux</span>
+            </div>
+          </article>
+
+          <article class="project" role="listitem">
+            <h3>Aplikasi ToDo (Mini)</h3>
+            <p style="color:var(--muted); margin:6px 0 0 0">Aplikasi ToDo berbasis browser untuk latihan JavaScript dasar dan DOM manipulation.</p>
+            <div class="badges" aria-hidden="true">
+              <span class="badge">JavaScript</span>
+              <span class="badge">DOM</span>
+              <span class="badge">LocalStorage</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="t-contact">
+        <div class="section-title">
+          <div>
+            <h2 id="t-contact">Kontak</h2>
+            <p>Isi formulir ini atau hubungi langsung lewat email / GitHub.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <form action="#" method="post" onsubmit="alert('Formulir ini hanya contoh — ganti atribut action untuk membuatnya bekerja'); return false;">
+              <label for="name">Nama</label>
+              <input id="name" type="text" placeholder="Nama Anda" required>
+
+              <label for="email" style="margin-top:12px">Email</label>
+              <input id="email" type="email" placeholder="email@domain.com
